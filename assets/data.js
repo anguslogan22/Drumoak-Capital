@@ -5,6 +5,56 @@
    chart.type: "scenarios" (bear/base/bull vs price), "range" (price, street, target), "recovery", "football". */
 window.DRUMOAK_REPORTS = [
   {
+    ticker: "OURA", slug: "oura", exch: "Nasdaq (postponed IPO)", name: "Oura Inc.",
+    sector: "Consumer Tech", tags: ["ECM", "Pre-IPO", "Consumer Health Tech"],
+    type: "ecm", rating: "Pre-IPO", date: "2026-12", dateLabel: "Dec 2026",
+    ref: "$40 to $44", target: "$28.50", move: -32.1, moveLabel: "−32.1%",
+    refLabel: "Marketed range", targetLabel: "Drumoak fair value", moveName: "vs marketed midpoint",
+    headline: "Priced as a subscription, sold as a smart ring",
+    summary: "ECM case study on the postponed Nasdaq IPO. The $40 to $44 range asked for 10.2x LTM revenue and 39.5x FY27E Adjusted EBITDA for a business where 80% of revenue is hardware. Fair value of $28.50 per diluted share from a DCF, segment sum-of-the-parts and EV/EBITDA blend, with a recommended spring 2027 relaunch at $24 to $27 and a restructured offer.",
+    stats: [["Marketed range", "$40 to $44"], ["Equity value at mid", "$14.9bn"], ["Series E mark (Oct 2025)", "$11.0bn"], ["Base deal at mid", "$2.1bn"], ["Secondary share", "73%"], ["LTM revenue", "$1,425m"], ["EV / LTM sales at mid", "10.2x"], ["Relaunch range", "$24 to $27"]],
+    debate: "Oura cited uncertainty in the IPO market when it pulled the deal hours before pricing on 29 September 2026. The easy read is a closed window that time alone will reopen.",
+    view: "A book reported around four times covered says the window was open. The range sat above where quality long-only demand would anchor, 73% of the deal was secondary, and the primary almost exactly funded employee RSU tax. The fix is price and structure, not time.",
+    pillars: [
+      ["A software price on a hardware P&L", "At the $42 midpoint Oura was priced like Hinge Health on revenue (10.2x) while carrying Sonos-like hardware gross margins on 80% of sales. Holding my forecasts and 3% terminal growth, the DCF reaches $42 only at an 8.2% WACC, an implied beta of around 0.65 for a single-product consumer device."],
+      ["A liquidity event presented as a growth raise", "The $567m primary almost exactly funded around $510m of RSU tax withholding, leaving around $34m of net new cash. Investors were in effect buying 73% secondary stock, with an all-secondary shoe and a full exit by Forerunner Ventures."],
+      ["Demand existed, just not at the price", "Price-sensitive accounts walked from a covered book. The reservation price was set by the $11bn Series E, around $31 per diluted share, not by demand. The issuer had no need for cash, so it chose to wait rather than accept a down-round print."],
+      ["Relaunch at $24 to $27 with a primary shoe", "Keep the 50m share count and 15.6% float, issue the over-allotment from the company, and cap the largest sellers at half their stake. Cutting the secondary instead drops float to 10.9% and leaves cornerstones holding 46% of the book."]
+    ],
+    valuation: [
+      "Blended fair value of $28.50 per diluted share ($10.1bn equity): DCF 40%, segment sum-of-the-parts on EV/sales 40%, EV/FY27E Adjusted EBITDA 20%. All three midpoints sit below the marketed range.",
+      "DCF $26.07: ten-year unlevered FCF from FY27E to FY36E at an 11.0% WACC (5.0% risk-free, 5.0% ERP, 1.20 beta) and 3.0% terminal growth. Terminal value is 58% of EV; pro forma net cash of $406m.",
+      "Sum-of-the-parts $33.81: hardware at 4.0x FY27E sales, a discount to Garmin's 6.4x for a 46% hardware gross margin, and membership at 7.8x, the health and subscription mean. Range $25.13 to $52.49.",
+      "EV/EBITDA $22.89: Garmin's 21.0x on FY27E Adjusted EBITDA of $367m, with a range of $20.47 (all-peer median) to $32.15 (30x growth premium).",
+      "A 12.5% IPO discount to fair value gives an indicative offer price of around $25, an $8.9bn fully diluted value and a 19% discount to the Series E."
+    ],
+    catalysts: [
+      "Audited FY26 accounts confirming around 90% revenue growth and 5.7m paid members.",
+      "A December-quarter print showing Ring 5 unit growth, member net adds above 1m and operating leverage returning after the June-quarter loss.",
+      "A large postponed growth IPO (Holtec, Bamboo or KNDS) pricing and trading above issue.",
+      "US 10-year yield stable or falling for four to six weeks, with no Fed hike priced for the launch window.",
+      "A pricing or partnership step in the health channel (DexCom, Eli Lilly) supporting membership ARPU growth above 2% a year."
+    ],
+    risks: [
+      "Upside: the market accepts the membership as the core asset; each 50bp off the cost of equity is worth around $2 per share.",
+      "Apple launches a ring or deepens sleep and recovery on the Watch, resetting category pricing below a 45% hardware gross margin.",
+      "Ring 5 proves a one-cycle product and the upgrade share dominates sales earlier, slowing member growth.",
+      "Staggered lock-up releases of up to around 232.9m shares coincide with a weak quarter.",
+      "The board refuses a down-round IPO and the deal slips to 2028 as the September book disperses."
+    ],
+    timeline: [
+      ["19 May 2026", "Confidential draft S-1 submitted"],
+      ["3 Sep 2026", "Public S-1: 9M FY26 revenue $1.21bn, +74%"],
+      ["21 Sep 2026", "S-1/A sets 50m shares at $40 to $44; roadshow launches"],
+      ["29 Sep 2026", "Postponed hours before pricing", "neg"],
+      ["Feb to May 2027", "Recommended relaunch window, on the December quarter", "gold"]
+    ],
+    chart: { type: "ipo" },
+    model: "oura",
+    xlsx: "assets/Drumoak Capital Oura Inc (OURA) IPO Model.xlsx",
+    pdf: "assets/Drumoak Capital Oura Inc (OURA) Pre-IPO Equity Research and ECM Report December 2026.pdf"
+  },
+  {
     ticker: "CHRT", slug: "chrt", exch: "LSE AIM", name: "Cohort PLC",
     sector: "Defence", tags: ["Aerospace & Defence", "Defence Electronics"],
     type: "long", rating: "Buy", date: "2026-09", dateLabel: "Sep 2026",
@@ -285,4 +335,16 @@ window.DRUMOAK_CHRT = {
   comps: 1812, rim: 1355, ddm: 624,
   weights: { dcf: 0.5, comps: 0.3, rim: 0.2 },
   compsRange: [1719, 2210]
+};
+
+/* Oura Inc. model inputs, from the December 2026 report and IPO model (DCF, Comps and IPO tabs). */
+window.DRUMOAK_OURA = {
+  fcf: [143.59, 277.58, 451.84, 610.82, 752.81, 875.88, 975.57, 1031.45, 1082.61, 1127.02], // FY27E to FY36E unlevered FCF, $m
+  netCash: 405.82, shares: 355.0, wacc: 11.0, g: 3.0,                                        // $m, m (fully diluted)
+  sotp: 33.81, evEbitda: 22.89, weights: { dcf: 0.4, sotp: 0.4, ev: 0.2 },
+  methods: [["DCF", "WACC 10.0 to 12.0%, g 2.5 to 3.5%", 22.15, 26.07, 31.77], ["Sum-of-the-parts", "EV/sales by segment, FY27E", 25.13, 33.81, 52.49], ["EV / FY27E EBITDA", "18.7x to 30.0x", 20.47, 22.89, 32.15]],
+  blended: [23.00, 28.53, 40.13],
+  rangeLo: 40, rangeHi: 44, mid: 42, relaunch: [24, 27], seriesE: 30.99,
+  ltmRev: 1424.9, ebitda27: 366.93, seriesEValue: 11000,
+  primary: 13.5, secondary: 36.5, shoe: 7.5, sharesOut: 320.945, rsuWithheld: 12.150103, spread: 0.04, cornerstones: 400
 };
