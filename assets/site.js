@@ -13,7 +13,7 @@
   var pdfUrl = function (r) { return ROOT + encodeURI(r.pdf); };
   var noteUrl = function (r) { return ROOT + "reports/" + r.slug + ".html"; };
   var coverUrl = function (r) { return ROOT + "assets/covers/" + r.slug + ".jpg"; };
-  var NAVY = "#0d1b2a", NAVY2 = "#1a2e45", GOLD = "#b8964a", BUY = "#1f6b48", SELL = "#a23b2e", MUTED = "#6b7078", RULE = "#ece9e2";
+  var NAVY = "#0d1b2a", NAVY2 = "#1f3a5f", GOLD = "#4a78ad", BUY = "#1d6b3f", SELL = "#a3202f", MUTED = "#5f6670", RULE = "#e3e7ec";
 
   /* ---------- Nav ---------- */
   var toggle = $(".nav-toggle"), links = $(".nav-links");
@@ -24,7 +24,7 @@
 
   /* ---------- Coverage tape ---------- */
   var tape = $("#tape");
-  if (tape) tape.innerHTML = R.map(function (r) {
+  if (tape) tape.innerHTML = R.filter(function (r) { return r.tape !== false; }).map(function (r) {
     return '<a class="tape-item" href="' + noteUrl(r) + '"><b>' + r.ticker + '</b><span class="r ' + (r.type === "long" ? "pos" : r.type === "short" ? "neg" : r.type === "ecm" ? "ecm" : "") + '">' +
       esc(r.rating.toUpperCase()) + "</span>" + (r.type === "credit" ? "<span>Restructuring</span>" :
       '<span class="num">' + esc(r.target) + '</span><span class="num ' + moveCls(r) + '">' + esc(r.moveLabel) + "</span>") + "</a>";
@@ -90,8 +90,8 @@
       if (state.view === "cards") { grid.innerHTML = l.length ? l.map(card).join("") : '<p class="empty">No reports match these filters.</p>'; return; }
       if (!l.length) { tbody.innerHTML = '<tr><td colspan="8" class="empty">No reports match these filters.</td></tr>'; return; }
       tbody.innerHTML = l.map(function (r) {
-        var open = state.open === r.ticker;
-        return '<tr class="row' + (open ? " open" : "") + '" data-t="' + r.ticker + '" tabindex="0" aria-expanded="' + open + '">' +
+        var open = state.open === r.slug;
+        return '<tr class="row' + (open ? " open" : "") + '" data-t="' + r.slug + '" tabindex="0" aria-expanded="' + open + '">' +
           '<td class="num small">' + r.dateLabel + '</td><td class="co"><b>' + esc(r.name) + "</b><span>" + r.ticker + " · " + esc(r.exch) + "</span></td>" +
           '<td class="sec">' + esc(r.sector) + '</td><td><span class="badge ' + cls(r) + '">' + esc(r.rating) + "</span></td>" +
           '<td class="r num">' + esc(r.type === "credit" ? "n/a" : r.ref) + '</td><td class="r num">' + esc(r.type === "credit" ? "n/a" : r.target) + "</td>" +
@@ -169,7 +169,7 @@
   }
   function marker(px, top, bottom, text, col, dashed) {
     return '<line x1="' + px + '" x2="' + px + '" y1="' + (top - 8) + '" y2="' + bottom + '" stroke="' + col + '"' + (dashed ? ' stroke-dasharray="3 3"' : ' stroke-width="2"') + '/>' +
-      '<text x="' + px + '" y="' + (top - 12) + '" font-size="10.5" fill="' + (col === GOLD ? "#8c6f2f" : col) + '" font-weight="' + (dashed ? 400 : 600) + '" text-anchor="middle">' + text + "</text>";
+      '<text x="' + px + '" y="' + (top - 12) + '" font-size="10.5" fill="' + (col === GOLD ? "#2f5a8a" : col) + '" font-weight="' + (dashed ? 400 : 600) + '" text-anchor="middle">' + text + "</text>";
   }
 
   function footballField(el) {
@@ -186,7 +186,7 @@
     rows.forEach(function (r, i) {
       var y = top + i * rowH, tip = r.label + ": " + (r.lo === r.hi ? fmt(r.lo) + "p" : fmt(r.lo) + "p to " + fmt(r.hi) + "p");
       s += '<text x="0" y="' + (y + 14) + '" font-size="12.5" fill="' + NAVY + '" font-weight="500">' + r.label + '</text><text x="0" y="' + (y + 28) + '" font-size="10.5" fill="' + MUTED + '">' + r.sub + "</text><g><title>" + tip + "</title>";
-      if (r.lo === r.hi) s += '<rect x="' + (x(r.lo) - 3) + '" y="' + (y + 6) + '" width="6" height="18" rx="2" fill="' + (r.ref ? "#b9b4a8" : NAVY2) + '"/><text x="' + (x(r.lo) + 9) + '" y="' + (y + 19) + '" font-size="11" fill="#3a3f47">' + fmt(r.lo) + "p</text>";
+      if (r.lo === r.hi) s += '<rect x="' + (x(r.lo) - 3) + '" y="' + (y + 6) + '" width="6" height="18" rx="2" fill="' + (r.ref ? "#b7c0cb" : NAVY2) + '"/><text x="' + (x(r.lo) + 9) + '" y="' + (y + 19) + '" font-size="11" fill="#3a3f47">' + fmt(r.lo) + "p</text>";
       else s += '<rect x="' + x(r.lo) + '" y="' + (y + 6) + '" width="' + (x(r.hi) - x(r.lo)) + '" height="18" rx="2" fill="' + NAVY2 + '" opacity="' + (i ? 0.78 : 1) + '"/><text x="' + (x(r.lo) - 5) + '" y="' + (y + 19) + '" font-size="11" fill="#3a3f47" text-anchor="end">' + fmt(r.lo) + '</text><text x="' + (x(r.hi) + 5) + '" y="' + (y + 19) + '" font-size="11" fill="#3a3f47">' + fmt(r.hi) + "</text>";
       s += "</g>";
     });
@@ -223,7 +223,7 @@
     s += c.hi > c.lo ? '<rect x="' + x(c.lo) + '" y="' + y + '" width="' + (x(c.hi) - x(c.lo)) + '" height="18" rx="2" fill="' + BUY + '"/>' : '<rect x="' + (x(c.lo) - 4) + '" y="' + y + '" width="8" height="18" rx="2" fill="' + BUY + '"/>';
     s += '<text x="' + x((c.lo + c.hi) / 2) + '" y="' + (y - 8) + '" font-size="11" font-weight="600" fill="' + BUY + '" text-anchor="middle">Target ' + (c.hi > c.lo ? lab(c.lo, c.unit) + " to " + lab(c.hi, c.unit) : lab(c.lo, c.unit)) + "</text>";
     s += '<circle cx="' + x(c.price) + '" cy="' + (y + 9) + '" r="6" fill="' + NAVY + '" stroke="#fff" stroke-width="2"/><text x="' + x(c.price) + '" y="' + (y - 8) + '" font-size="11" fill="' + NAVY + '" text-anchor="middle">Ref. ' + lab(c.price, c.unit) + "</text>";
-    if (c.street) s += '<line x1="' + x(c.street) + '" x2="' + x(c.street) + '" y1="' + (y - 2) + '" y2="' + (y + 20) + '" stroke="' + GOLD + '" stroke-width="2"/><text x="' + x(c.street) + '" y="' + (y + 36) + '" font-size="10.5" fill="#8c6f2f" text-anchor="middle">Street ' + lab(c.street, c.unit) + "</text>";
+    if (c.street) s += '<line x1="' + x(c.street) + '" x2="' + x(c.street) + '" y1="' + (y - 2) + '" y2="' + (y + 20) + '" stroke="' + GOLD + '" stroke-width="2"/><text x="' + x(c.street) + '" y="' + (y + 36) + '" font-size="10.5" fill="#2f5a8a" text-anchor="middle">Street ' + lab(c.street, c.unit) + "</text>";
     el.innerHTML = s + "</svg>";
   }
 
@@ -240,6 +240,27 @@
         '<text x="' + (labW + x(r[1]) + 8) + '" y="' + (y + 19) + '" font-size="12" font-weight="600" fill="' + NAVY + '">' + r[2] + "%</text></g>";
     });
     el.innerHTML = s + '</svg><div class="legend dark-ink"><span><i style="background:#1a2e45"></i>Estimated recovery</span><span><i style="background:#e4e9f0"></i>Unrecovered claim</span></div>';
+  }
+
+  function revision(el, c) {
+    var vals = [c.price]; c.rows.forEach(function (r) { vals.push(r[1], r[2]); });
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.15;
+    var ticks = niceTicks(lo - pad, hi + pad, 5), min = ticks[0], max = ticks[ticks.length - 1];
+    var W = 520, labW = 150, padR = 14, rowH = 40, top = 28, H = top + c.rows.length * rowH + 26;
+    var x = function (v) { return labW + (v - min) / (max - min) * (W - labW - padR); };
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Value by method, previous against revised">' + axis(x, top - 6, H - 22, c.unit, ticks);
+    c.rows.forEach(function (r, i) {
+      var y = top + i * rowH + 14, main = !r[3];
+      s += '<g><title>' + r[0] + ": " + fmt(r[1]) + "p to " + fmt(r[2]) + 'p</title><text x="0" y="' + (y + 4) + '" font-size="12.5" fill="' + NAVY + '" font-weight="' + (main ? 700 : 500) + '">' + r[0] + "</text>" +
+        (r[3] ? '<text x="0" y="' + (y + 17) + '" font-size="10.5" fill="' + MUTED + '">Weight ' + r[3] + "</text>" : "") +
+        '<line x1="' + x(r[2]) + '" x2="' + x(r[1]) + '" y1="' + y + '" y2="' + y + '" stroke="#b7c0cb" stroke-width="2"/>' +
+        '<circle cx="' + x(r[1]) + '" cy="' + y + '" r="5" fill="#fff" stroke="' + MUTED + '" stroke-width="1.5"/>' +
+        '<circle cx="' + x(r[2]) + '" cy="' + y + '" r="' + (main ? 6.5 : 5.5) + '" fill="' + NAVY2 + '"/>' +
+        '<text x="' + (x(r[2]) - 10) + '" y="' + (y + 4) + '" font-size="11" fill="' + NAVY + '" font-weight="600" text-anchor="end">' + fmt(r[2]) + '</text>' +
+        '<text x="' + (x(r[1]) + 10) + '" y="' + (y + 4) + '" font-size="11" fill="' + MUTED + '">' + fmt(r[1]) + "</text></g>";
+    });
+    s += marker(x(c.price), top, H - 22, "Price " + fmt(c.price) + "p", NAVY, true) + "</svg>";
+    el.innerHTML = s + '<div class="legend dark-ink"><span><i style="background:#1f3a5f;border-radius:50%"></i>Revised, December 2026</span><span><i style="background:#fff;border:1.5px solid #5f6670;border-radius:50%"></i>September 2026</span></div>';
   }
 
   var ff = $("#ff");
@@ -305,23 +326,29 @@
   if (noteRoot) {
     var tk = document.body.getAttribute("data-ticker");
     var idx = -1;
-    R.forEach(function (r, k) { if (r.ticker === tk) idx = k; });
+    R.forEach(function (r, k) { if (r.slug === tk) idx = k; });
+    if (idx < 0) R.forEach(function (r, k) { if (idx < 0 && r.ticker === tk) idx = k; });
     if (idx > -1) renderNote(noteRoot, R[idx], R[idx - 1], R[idx + 1]);
   }
   function renderNote(root, r, newer, older) {
     var kpis = r.type === "credit" ? r.stats.slice(2, 6) : r.type === "ecm" ? [[r.refLabel, r.ref], [r.targetLabel, r.target], [r.moveName, r.moveLabel, moveCls(r)], ["Recommended relaunch", "$24 to $27", "gold"]] : [["Reference price", r.ref], ["12-month target", r.target], [r.move < 0 ? "Implied downside" : "Implied upside", r.moveLabel, moveCls(r)], r.stats[0]];
-    var chartTitle = { football: "Valuation range by method (p per share)", scenarios: "Scenario values against reference price", range: "Reference price against target", recovery: "Estimated recovery by tranche", ipo: "Value per diluted share by method against the marketed range ($)" }[r.chart.type];
+    var chartTitle = { football: "Valuation range by method (p per share)", scenarios: "Scenario values against reference price", range: "Reference price against target", recovery: "Estimated recovery by tranche", revision: "Value per share by method, September 2026 against December 2026 (p)", ipo: "Value per diluted share by method against the marketed range ($)" }[r.chart.type];
     var ecm = r.type === "ecm";
+    var later = null;
+    R.forEach(function (x) { if (!later && x !== r && x.ticker === r.ticker && x.date > r.date) later = x; });
     var h = '<section class="note-head"><div class="wrap">' +
       '<a class="back" href="' + ROOT + 'research.html">← Research archive</a>' +
+      (later ? '<div class="update-note">Updated ' + later.dateLabel + ': ' + esc(later.rating) + ', target ' + esc(later.target) + '. <a href="' + noteUrl(later) + '">Read the ' + esc(later.tags[1] || "latest") + ' note</a></div>' : "") +
       '<div class="note-title"><div><div class="eyebrow">' + esc(r.tags.join(" · ")) + " · " + r.dateLabel + "</div><h1>" + esc(r.name) + '</h1><div class="note-tick">' + r.ticker + " · " + esc(r.exch) + '</div><p class="lede">' + esc(r.headline) + ".</p></div>" +
       '<div class="note-rating"><span class="badge big ' + cls(r) + '">' + esc(r.rating) + '</span><a class="btn btn-solid" href="' + pdfUrl(r) + '" target="_blank" rel="noopener">Read full report <span class="arr">→</span></a>' + (r.xlsx ? '<a class="link" href="' + ROOT + encodeURI(r.xlsx) + '" download>Download the model (.xlsx)</a>' : "") + "</div></div>" +
       '<div class="kpi-row note-kpis">' + kpis.map(function (k) { return '<div class="kpi"><div class="kpi-val num ' + (k[2] || "") + '">' + esc(k[1]) + '</div><div class="kpi-label">' + esc(k[0]) + "</div></div>"; }).join("") + "</div></div></section>";
 
     h += '<section class="section note-body"><div class="wrap note-grid"><div class="note-main">' +
       '<div class="debate reveal"><div><div class="eyebrow muted">Key debate</div><p>' + esc(r.debate) + '</p></div><div><div class="eyebrow">Drumoak view</div><p>' + esc(r.view) + "</p></div></div>" +
+      (r.results ? '<h2 class="h3">Results summary</h2><div class="res-wrap"><table class="res"><thead><tr><th>£m, six months to 31 October</th><th class="r">H1 FY26</th><th class="r">H1 FY27</th><th class="r">Change</th></tr></thead><tbody>' +
+        r.results.map(function (x) { return "<tr><td>" + esc(x[0]) + '</td><td class="r num">' + esc(x[1]) + '</td><td class="r num">' + esc(x[2]) + '</td><td class="r num">' + esc(x[3]) + "</td></tr>"; }).join("") + "</tbody></table></div>" : "") +
       (r.timeline ? '<h2 class="h3 reveal">Deal timeline</h2><ol class="timeline reveal">' + r.timeline.map(function (t) { return '<li class="' + (t[2] || "") + '"><span class="t-date">' + esc(t[0]) + '</span><span class="t-dot"></span><span class="t-txt">' + esc(t[1]) + "</span></li>"; }).join("") + "</ol>" : "") +
-      '<h2 class="h3 reveal">' + (r.type === "credit" ? "The analysis" : ecm ? "The ECM case" : "Investment thesis") + '</h2><ol class="pillars reveal">' + r.pillars.map(function (p, k) {
+      '<h2 class="h3 reveal">' + (r.type === "credit" ? "The analysis" : ecm ? "The ECM case" : r.results ? "Investment thesis update" : "Investment thesis") + '</h2><ol class="pillars reveal">' + r.pillars.map(function (p, k) {
         return '<li><span class="n">0' + (k + 1) + "</span><div><h3>" + esc(p[0]) + "</h3><p>" + esc(p[1]) + "</p></div></li>";
       }).join("") + "</ol>" +
       '<h2 class="h3 reveal">' + (r.type === "credit" ? "Recoveries" : "Valuation") + '</h2><div class="panel chart-panel reveal"><div class="ff-title"><span>' + chartTitle + '</span></div><div id="note-chart" class="ff"></div></div>' +
@@ -332,10 +359,10 @@
       '<aside class="note-side"><div class="side-block"><div class="eyebrow">Key figures</div><dl>' + r.stats.map(function (s) { return "<dt>" + esc(s[0]) + '</dt><dd class="num">' + esc(s[1]) + "</dd>"; }).join("") + "</dl></div>" +
       '<a class="side-cover" href="' + pdfUrl(r) + '" target="_blank" rel="noopener"><img src="' + coverUrl(r) + '" alt="First page of the ' + esc(r.name) + ' report" loading="lazy" width="560" height="725"><span>Open PDF ↗</span></a></aside></div></section>';
 
-    if (r.model === "oura") h += '<section class="section dark" id="model"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Interactive model</div><h2 class="h2">Price the deal yourself</h2><p class="muted">Move the offer price and the structure, or stress the DCF, and watch valuation, the RSU cash bridge and the Series E gap update live.</p></div></div><div class="reveal" id="model-root" data-model="oura"></div></div></section>';
-    else if (r.model) h += '<section class="section dark" id="model"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Interactive model</div><h2 class="h2">Stress the DCF yourself</h2><p class="muted">FY27E to FY34E unlevered free cash flows from the report, discounted live. Move WACC and terminal growth or click any cell in the grid.</p></div></div><div class="reveal" id="model-root"></div></div></section>';
+    if (r.model === "oura") h += '<section class="section dark" id="model"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Interactive model</div><h2 class="h2">Oura IPO model</h2><p class="muted">Move the offer price and the structure, or stress the DCF, and watch valuation, the RSU cash bridge and the Series E gap update live.</p></div></div><div class="reveal" id="model-root" data-model="oura"></div></div></section>';
+    else if (r.model) h += '<section class="section dark" id="model"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Interactive model</div><h2 class="h2">Cohort DCF model</h2><p class="muted">FY27E to FY34E unlevered free cash flows from the report, discounted live. Move WACC and terminal growth or click any cell in the grid.</p></div></div><div class="reveal" id="model-root"></div></div></section>';
 
-    h += '<section class="section surface pdf-section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Full report</div><h2 class="h2">Read the note</h2></div><a class="link" href="' + pdfUrl(r) + '" download>Download PDF</a></div>' +
+    h += '<section class="section surface pdf-section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Full report</div><h2 class="h2">Report</h2></div><a class="link" href="' + pdfUrl(r) + '" download>Download PDF</a></div>' +
       '<div class="pdf-wrap"><iframe class="pdf-frame" src="' + pdfUrl(r) + '#view=FitH" title="' + esc(r.name) + ' report" loading="lazy"></iframe>' +
       '<div class="pdf-fallback"><img src="' + coverUrl(r) + '" alt="" loading="lazy"><a class="btn btn-solid" href="' + pdfUrl(r) + '" target="_blank" rel="noopener">Open the full PDF <span class="arr">→</span></a></div></div></div></section>';
 
@@ -350,6 +377,7 @@
     else if (r.chart.type === "range") range(ch, r.chart);
     else if (r.chart.type === "recovery") recovery(ch, r.chart);
     else if (r.chart.type === "ipo") ipoField(ch);
+    else if (r.chart.type === "revision") revision(ch, r.chart);
   }
 
   /* ---------- Oura: IPO valuation field ---------- */
@@ -364,7 +392,7 @@
     s += '<rect x="' + x(O.rangeLo) + '" y="' + (top - 6) + '" width="' + (x(O.rangeHi) - x(O.rangeLo)) + '" height="' + (bottom - top + 6) + '" fill="' + SELL + '" opacity="0.09"/>' +
       '<text x="' + x(O.mid) + '" y="' + (top - 12) + '" font-size="10.5" fill="' + SELL + '" font-weight="600" text-anchor="middle">Marketed $40 to $44</text>';
     s += '<rect x="' + x(O.relaunch[0]) + '" y="' + (top - 6) + '" width="' + (x(O.relaunch[1]) - x(O.relaunch[0])) + '" height="' + (bottom - top + 6) + '" fill="' + GOLD + '" opacity="0.16"/>' +
-      '<text x="' + x((O.relaunch[0] + O.relaunch[1]) / 2) + '" y="' + (top - 12) + '" font-size="10.5" fill="#8c6f2f" font-weight="600" text-anchor="middle">Relaunch $24 to $27</text>';
+      '<text x="' + x((O.relaunch[0] + O.relaunch[1]) / 2) + '" y="' + (top - 12) + '" font-size="10.5" fill="#2f5a8a" font-weight="600" text-anchor="middle">Relaunch $24 to $27</text>';
     s += '<line x1="' + x(O.seriesE) + '" x2="' + x(O.seriesE) + '" y1="' + (top - 6) + '" y2="' + bottom + '" stroke="' + NAVY + '" stroke-dasharray="3 3"/>' +
       '<text x="' + (x(O.seriesE) + 4) + '" y="' + (bottom - 4) + '" font-size="10" fill="' + MUTED + '">Series E $' + O.seriesE.toFixed(2) + "</text>";
     rows.forEach(function (r, i) {
@@ -430,7 +458,7 @@
     '<div class="out"><div class="out-label">Blended fair value</div><div class="out-val num" id="ov-bl"></div><div class="out-sub" id="ov-bl-up"></div></div>' +
     '<div class="out"><div class="out-label">WACC needed for $42</div><div class="out-val num" id="ov-iw"></div><div class="out-sub" id="ov-iw-sub"></div></div></div>' +
     '<div class="sens-head"><div class="eyebrow">Sensitivity · DCF value per share ($)</div><span>Click a cell to load it</span></div><table class="sens" id="osens" aria-label="WACC and terminal growth sensitivity"></table>' +
-    '<div class="legend"><span><i style="background:#e4e9f0"></i>Lower value</span><span><i style="background:#2f527a"></i>Higher value</span><span><i style="background:transparent;outline:2px solid #c9a964;outline-offset:-2px"></i>Inside the $40 to $44 range</span></div>' +
+    '<div class="legend"><span><i style="background:#e4e9f0"></i>Lower value</span><span><i style="background:#2f527a"></i>Higher value</span><span><i style="background:transparent;outline:2px solid #9cc0e6;outline-offset:-2px"></i>Inside the $40 to $44 range</span></div>' +
     '<div class="blend"><div class="eyebrow">Blended fair value build</div><div class="blend-bar"><div id="obl-dcf" style="background:#2f527a"></div><div id="obl-sotp" style="background:#4d7096;border-left:2px solid #0d1b2a"></div><div id="obl-ev" style="background:#6b7d92;border-left:2px solid #0d1b2a"></div></div>' +
     '<p class="small" style="margin-top:12px">Sum-of-the-parts ($33.81) and EV/EBITDA ($22.89) are held at report values. FCF is the report\'s FY27E to FY36E unlevered build, discounted from 30 September 2026.</p></div></div></div>';
 
@@ -453,8 +481,8 @@
       s += '<line x1="' + x(min) + '" x2="' + x(max) + '" y1="' + y + '" y2="' + y + '" stroke="#2f4762" stroke-width="2"/>';
       [20, 25, 30, 35, 40, 45].forEach(function (t) { s += '<text x="' + x(t) + '" y="' + (H - 4) + '" font-size="10.5" fill="#80858e" text-anchor="middle">$' + t + "</text>"; });
       s += '<rect x="' + x(40) + '" y="' + (y - 9) + '" width="' + (x(44) - x(40)) + '" height="18" fill="#e08a7d" opacity="0.28"/><text x="' + x(42) + '" y="' + (y - 14) + '" font-size="10.5" fill="#e08a7d" text-anchor="middle">Marketed</text>';
-      s += '<rect x="' + x(24) + '" y="' + (y - 9) + '" width="' + (x(27) - x(24)) + '" height="18" fill="#c9a964" opacity="0.35"/><text x="' + x(25.5) + '" y="' + (y - 14) + '" font-size="10.5" fill="#c9a964" text-anchor="middle">Relaunch</text>';
-      s += '<line x1="' + x(28.53) + '" x2="' + x(28.53) + '" y1="' + (y - 11) + '" y2="' + (y + 11) + '" stroke="#ece8e0" stroke-width="2"/><text x="' + x(28.53) + '" y="' + (y + 24) + '" font-size="10" fill="#c9cbd0" text-anchor="middle">FV</text>';
+      s += '<rect x="' + x(24) + '" y="' + (y - 9) + '" width="' + (x(27) - x(24)) + '" height="18" fill="#9cc0e6" opacity="0.35"/><text x="' + x(25.5) + '" y="' + (y - 14) + '" font-size="10.5" fill="#9cc0e6" text-anchor="middle">Relaunch</text>';
+      s += '<line x1="' + x(28.53) + '" x2="' + x(28.53) + '" y1="' + (y - 11) + '" y2="' + (y + 11) + '" stroke="#eef1f5" stroke-width="2"/><text x="' + x(28.53) + '" y="' + (y + 24) + '" font-size="10" fill="#c9cbd0" text-anchor="middle">FV</text>';
       s += '<line x1="' + x(O.seriesE) + '" x2="' + x(O.seriesE) + '" y1="' + (y - 11) + '" y2="' + (y + 11) + '" stroke="#9a9ea6" stroke-dasharray="2 2"/><text x="' + x(O.seriesE) + '" y="' + (y - 14) + '" font-size="10" fill="#9a9ea6" text-anchor="middle">Series E</text>';
       s += '<circle cx="' + x(p) + '" cy="' + y + '" r="8" fill="#fff" stroke="#0d1b2a" stroke-width="3"/>';
       return s + "</svg>";
@@ -467,7 +495,7 @@
       q("#d-e-sub").textContent = d.vsE >= 0 ? "Series E holders marked up" : "Down round against the Series E";
       q("#d-fv").textContent = signed(fv, 0); q("#d-fv").className = "out-val num " + (fv > 5 ? "neg-d" : fv < -5 ? "pos-d" : "");
       q("#d-strip").innerHTML = strip(p);
-      var parts = [["Selling shareholders", d.secv, "#6b7d92"], ["RSU tax remittance", d.rsu, "#c9a964"], ["Gross spread", d.spread, "#4d7096"], ["Net new cash to Oura", Math.max(0, d.net), "#82c79f"]];
+      var parts = [["Selling shareholders", d.secv, "#6b7d92"], ["RSU tax remittance", d.rsu, "#9cc0e6"], ["Gross spread", d.spread, "#4d7096"], ["Net new cash to Oura", Math.max(0, d.net), "#82c79f"]];
       q("#d-flow").innerHTML = parts.map(function (x) { var w = x[1] / d.base * 100; return '<div style="flex-basis:' + w + "%;background:" + x[2] + '" title="' + x[0] + ": " + bn(x[1]) + " (" + w.toFixed(1) + '%)">' + (w > 9 ? bn(x[1]) : "") + "</div>"; }).join("");
       q("#d-flow-leg").innerHTML = parts.map(function (x) { return '<span><i style="background:' + x[2] + '"></i>' + x[0] + " " + bn(x[1]) + "</span>"; }).join("");
       var rows = [

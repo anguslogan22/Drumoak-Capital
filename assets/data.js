@@ -55,8 +55,55 @@ window.DRUMOAK_REPORTS = [
     pdf: "assets/Drumoak Capital Oura Inc (OURA) Pre-IPO Equity Research and ECM Report December 2026.pdf"
   },
   {
+    ticker: "CHRT", slug: "chrt-h1fy27", exch: "LSE AIM", name: "Cohort PLC",
+    sector: "Defence", tags: ["Results note", "H1 FY27", "Aerospace & Defence"],
+    type: "long", rating: "Buy", date: "2026-12", dateLabel: "Dec 2026",
+    ref: "1,120p", target: "1,600p", move: 42.9, moveLabel: "+42.9%",
+    headline: "H1 FY27 results: SEA contract charges delay the margin recovery",
+    summary: "Results note on H1 FY27. Revenue rose 6% to £136.9m and order intake rose 55% to £189.5m, but a £7.3m charge on legacy SEA sonar contracts cut adjusted operating profit by 41% to £5.7m. BUY maintained, target lowered to 1,600p from 1,839p on a higher WACC and lower FY28E and FY29E margins.",
+    stats: [["Market cap", "£529.7m"], ["H1 revenue", "£136.9m (+6%)"], ["H1 order intake", "£189.5m (+55%)"], ["Order book", "£671.3m (+11%)"], ["H1 adj. operating margin", "4.1%"], ["H1 gross margin", "32.8%"], ["FY27E adj. EPS", "60.0p (was 66.8p)"], ["P/E FY27E", "18.7x"], ["WACC", "8.0% (was 7.26%)"]],
+    debate: "Cohort reported H1 FY27 results on 9 December 2026 and the shares were down around 16% by mid-morning. A £7.3m charge on legacy contracts at SEA cut adjusted operating profit by 41% to £5.7m, and the H1 operating margin fell to 4.1% from 7.5%.",
+    view: "Demand is not the issue: order intake was 1.4x revenue, the order book rose 11% to £671.3m and 93% of FY27 revenue guidance is covered. The question is margin delivery. Guidance of around £38m of adjusted operating profit on £325m of revenue implies an H2 margin of around 17%. I maintain BUY with a 1,600p target, but would wait for the May 2027 trading update before adding.",
+    pillars: [
+      ["Revenue growth", "The demand backdrop is unchanged and export revenue rose to 37% of the group. FY27 revenue guidance is within 1% of my September forecast and I leave FY28E unchanged, although I now place less weight on SEA's contribution to it."],
+      ["Margin expansion", "H1 gross margin of 32.8% was below the 36% to 38% range I set in September as the level to watch. The SEA contracts run across the FY27 to FY29 period in which my model has margins rising, so I lower adjusted EBIT margins by around 0.7pp in FY28E and FY29E."],
+      ["Cash generation", "Receivables fell by £19.5m, but inventory rose by £15.5m ahead of H2 deliveries and tax paid was £7.7m, leaving net cash from operations of £1.1m. I now forecast year-end net cash of £21.5m, against £31.9m in September."],
+      ["Changes to my approach", "My September report treated contract execution as a general risk and used a 0.59 beta against a 90-day beta of around 1.0. Both are revised here, and the WACC rises to 8.0% from 7.26%."]
+    ],
+    valuation: [
+      "Blended target of 1,606p, rounded to 1,600p: DCF 1,719p at 50% (from 2,049p), trading comparables 1,726p at 30% (from 1,812p), residual income 1,142p at 20% (from 1,355p).",
+      "The WACC rises to 8.0% from 7.26% with terminal growth held at 2.5%, which drives most of the reduction in the DCF value.",
+      "At 1,120p Cohort trades on 18.7x FY27E adjusted EPS of 60.0p, down from 66.8p in September.",
+      "If H2 margins came in nearer 12% than 17%, FY27E EPS would fall to the mid-40s and the shares would look fairly valued."
+    ],
+    catalysts: [
+      "May 2027 trading update: confirmation of around £38m of adjusted operating profit and net cash would show H2 has been delivered.",
+      "Higher deliveries at Chess and EID supporting the H2 margin.",
+      "Further naval awards at ELAC SONAR supporting FY28E growth."
+    ],
+    risks: [
+      "Further cost revisions on the eight fixed-price MoD sonar contracts at SEA cannot be ruled out; management expects lower margins there until H1 FY29.",
+      "A delay at Chess or EID would put FY27 guidance at risk, given the weighting to H2.",
+      "Inventory built in H1 does not unwind, holding year-end net cash below £21.5m."
+    ],
+    results: [
+      ["Revenue", "128.8", "136.9", "+6%"],
+      ["Comms & Intelligence adj. op. profit", "10.4", "15.8", "+51%"],
+      ["Sensors & Effectors adj. op. profit", "3.2", "(4.5)", ""],
+      ["Group adj. operating profit", "9.7", "5.7", "(41%)"],
+      ["Adj. operating margin", "7.5%", "4.1%", ""],
+      ["Gross margin", "32.5%", "32.8%", ""],
+      ["Adj. diluted EPS (p)", "15.85", "10.34", "(35%)"],
+      ["Order intake", "122.3", "189.5", "+55%"],
+      ["Order book", "604.5", "671.3", "+11%"],
+      ["Net debt", "(32.5)", "(8.5)", ""]
+    ],
+    chart: { type: "revision", unit: "p", price: 1120, rows: [["DCF", 2049, 1719, "50%"], ["Trading comparables", 1812, 1726, "30%"], ["Residual income", 1355, 1142, "20%"], ["Blended target", 1839, 1606, ""]] },
+    pdf: "assets/Drumoak Capital Cohort PLC (CHRT) H1 FY27 Earnings Report December 2026.pdf"
+  },
+  {
     ticker: "CHRT", slug: "chrt", exch: "LSE AIM", name: "Cohort PLC",
-    sector: "Defence", tags: ["Aerospace & Defence", "Defence Electronics"],
+    sector: "Defence", tags: ["Initiation", "Aerospace & Defence", "Defence Electronics"], tape: false,
     type: "long", rating: "Buy", date: "2026-09", dateLabel: "Sep 2026",
     ref: "1,194p", target: "1,839p", move: 54.0, moveLabel: "+54.0%",
     headline: "A rearmament compounder priced at a small-cap discount",
