@@ -41,7 +41,7 @@
       '<div class="cover-img"><img src="' + coverUrl(r) + '" alt="' + esc(r.name) + ' report, first page" loading="lazy" width="560" height="725"></div>' +
       '<div class="cover-meta"><div class="cover-top"><span class="tick">' + r.ticker + '</span><span class="badge ' + cls(r) + '">' + esc(r.rating) + "</span></div>" +
       "<h3>" + esc(r.name) + "</h3><p>" + esc(r.headline) + "</p>" +
-      '<div class="cover-foot"><span>' + r.dateLabel + " · " + esc(r.sector) + '</span><span class="num ' + moveCls(r) + '">' + esc(r.moveLabel) + "</span></div></div></a>";
+      '<div class="cover-foot"><span>' + r.dateLabel + ", " + esc(r.sector) + '</span><span class="num ' + moveCls(r) + '">' + esc(r.moveLabel) + "</span></div></div></a>";
   }
   var strip = $("#library");
   if (strip) strip.innerHTML = R.map(card).join("");
@@ -92,12 +92,12 @@
       tbody.innerHTML = l.map(function (r) {
         var open = state.open === r.slug;
         return '<tr class="row' + (open ? " open" : "") + '" data-t="' + r.slug + '" tabindex="0" aria-expanded="' + open + '">' +
-          '<td class="num small">' + r.dateLabel + '</td><td class="co"><b>' + esc(r.name) + "</b><span>" + r.ticker + " · " + esc(r.exch) + "</span></td>" +
+          '<td class="num small">' + r.dateLabel + '</td><td class="co"><b>' + esc(r.name) + "</b><span>" + r.ticker + ", " + esc(r.exch) + "</span></td>" +
           '<td class="sec">' + esc(r.sector) + '</td><td><span class="badge ' + cls(r) + '">' + esc(r.rating) + "</span></td>" +
           '<td class="r num">' + esc(r.type === "credit" ? "n/a" : r.ref) + '</td><td class="r num">' + esc(r.type === "credit" ? "n/a" : r.target) + "</td>" +
           '<td class="r num ' + moveCls(r) + '"><b style="font-weight:600">' + esc(r.moveLabel) + '</b></td><td class="r"><span class="chev">›</span></td></tr>' +
-          (open ? '<tr class="detail"><td colspan="8"><div class="inner"><div><div class="detail-head">' + esc(r.headline) + "</div><p>" + esc(r.summary) + '</p><div class="tags">' + r.tags.map(esc).join(" · ") +
-            '</div></div><div class="detail-cta"><a class="btn btn-solid" href="' + noteUrl(r) + '">Open note <span class="arr">→</span></a><a class="link" href="' + pdfUrl(r) + '" target="_blank" rel="noopener">PDF</a></div></div></td></tr>' : "");
+          (open ? '<tr class="detail"><td colspan="8"><div class="inner"><div><div class="detail-head">' + esc(r.headline) + "</div><p>" + esc(r.summary) + '</p><div class="tags">' + r.tags.map(esc).join(", ") +
+            '</div></div><div class="detail-cta"><a class="btn btn-solid" href="' + noteUrl(r) + '">Open note</a><a class="link" href="' + pdfUrl(r) + '" target="_blank" rel="noopener">PDF</a></div></div></td></tr>' : "");
       }).join("");
       $$("th[data-key]", root).forEach(function (th) {
         $(".dir", th).textContent = th.getAttribute("data-key") === state.key ? (state.dir > 0 ? "↑" : "↓") : "";
@@ -278,7 +278,7 @@
     '<div class="out"><div class="out-label">DCF value</div><div class="out-val num" id="v-dcf"></div><div class="out-sub" id="v-dcf-up"></div></div>' +
     '<div class="out"><div class="out-label">Blended target</div><div class="out-val num" id="v-tgt"></div><div class="out-sub" id="v-tgt-up"></div></div>' +
     '<div class="out"><div class="out-label">TV share of EV</div><div class="out-val num" id="v-tv"></div><div class="out-sub">Report base case 71.0%</div></div></div>' +
-    '<div class="sens-head"><div class="eyebrow">Sensitivity · DCF value per share (p)</div><span>Click a cell to load it</span></div><table class="sens" id="sens" aria-label="WACC and terminal growth sensitivity"></table>' +
+    '<div class="sens-head"><div class="eyebrow">Sensitivity of DCF value per share (p)</div><span>Click a cell to load it</span></div><table class="sens" id="sens" aria-label="WACC and terminal growth sensitivity"></table>' +
     '<div class="legend"><span><i style="background:#e4e9f0"></i>Lower value</span><span><i style="background:#2f527a"></i>Higher value</span><span>Reference price 1,194p</span></div>' +
     '<div class="blend"><div class="eyebrow">Blended target build</div><div class="blend-bar"><div id="bl-dcf" style="background:#2f527a"></div><div id="bl-comps" style="background:#4d7096;border-left:2px solid #0d1b2a"></div><div id="bl-rim" style="background:#6b7d92;border-left:2px solid #0d1b2a"></div></div>' +
     '<p class="small" style="margin-top:12px">Comps (1,812p) and residual income (1,355p) are held at report values. The DDM (624p) is shown for reference and excluded from the blend because of Cohort\'s 30% to 32% payout ratio.</p></div></div></div>';
@@ -309,7 +309,7 @@
       $("#b-eq").textContent = "£" + d.eq.toFixed(1) + "m"; $("#b-ps").textContent = fmt(d.ps) + "p";
       var c = [d.ps * M.weights.dcf, M.comps * M.weights.comps, M.rim * M.weights.rim];
       [["#bl-dcf", "DCF 50%"], ["#bl-comps", "Comps 30%"], ["#bl-rim", "RI 20%"]].forEach(function (b, i) {
-        var el = $(b[0]); el.style.flexBasis = (c[i] / t * 100) + "%"; el.textContent = b[1] + " · " + fmt(c[i]) + "p";
+        var el = $(b[0]); el.style.flexBasis = (c[i] / t * 100) + "%"; el.textContent = b[1] + "  " + fmt(c[i]) + "p";
       });
       $$("td", sens).forEach(function (td) {
         td.classList.toggle("sel", Math.abs(parseFloat(td.getAttribute("data-w")) - w) < 0.01 && Math.abs(parseFloat(td.getAttribute("data-g")) - g) < 0.01);
@@ -337,10 +337,10 @@
     var later = null;
     R.forEach(function (x) { if (!later && x !== r && x.ticker === r.ticker && x.date > r.date) later = x; });
     var h = '<section class="note-head"><div class="wrap">' +
-      '<a class="back" href="' + ROOT + 'research.html">← Research archive</a>' +
+      '<a class="back" href="' + ROOT + 'research.html">Research archive</a>' +
       (later ? '<div class="update-note">Updated ' + later.dateLabel + ': ' + esc(later.rating) + ', target ' + esc(later.target) + '. <a href="' + noteUrl(later) + '">Read the ' + esc(later.tags[1] || "latest") + ' note</a></div>' : "") +
-      '<div class="note-title"><div><div class="eyebrow">' + esc(r.tags.join(" · ")) + " · " + r.dateLabel + "</div><h1>" + esc(r.name) + '</h1><div class="note-tick">' + r.ticker + " · " + esc(r.exch) + '</div><p class="lede">' + esc(r.headline) + ".</p></div>" +
-      '<div class="note-rating"><span class="badge big ' + cls(r) + '">' + esc(r.rating) + '</span><a class="btn btn-solid" href="' + pdfUrl(r) + '" target="_blank" rel="noopener">Read full report <span class="arr">→</span></a>' + (r.xlsx ? '<a class="link" href="' + ROOT + encodeURI(r.xlsx) + '" download>Download the model (.xlsx)</a>' : "") + "</div></div>" +
+      '<div class="note-title"><div><div class="eyebrow">' + esc(r.tags.join(", ")) + ", " + r.dateLabel + "</div><h1>" + esc(r.name) + '</h1><div class="note-tick">' + r.ticker + ", " + esc(r.exch) + '</div><p class="lede">' + esc(r.headline) + ".</p></div>" +
+      '<div class="note-rating"><span class="badge big ' + cls(r) + '">' + esc(r.rating) + '</span><a class="btn btn-solid" href="' + pdfUrl(r) + '" target="_blank" rel="noopener">Read full report</a>' + (r.xlsx ? '<a class="link" href="' + ROOT + encodeURI(r.xlsx) + '" download>Download the model (.xlsx)</a>' : "") + "</div></div>" +
       '<div class="kpi-row note-kpis">' + kpis.map(function (k) { return '<div class="kpi"><div class="kpi-val num ' + (k[2] || "") + '">' + esc(k[1]) + '</div><div class="kpi-label">' + esc(k[0]) + "</div></div>"; }).join("") + "</div></div></section>";
 
     h += '<section class="section note-body"><div class="wrap note-grid"><div class="note-main">' +
@@ -357,18 +357,18 @@
       '<div><h2 class="h3">' + (r.type === "short" ? "Risks to the short" : "Risks") + '</h2><ul class="dash risk">' + r.risks.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul></div></div>" +
       "</div>" +
       '<aside class="note-side"><div class="side-block"><div class="eyebrow">Key figures</div><dl>' + r.stats.map(function (s) { return "<dt>" + esc(s[0]) + '</dt><dd class="num">' + esc(s[1]) + "</dd>"; }).join("") + "</dl></div>" +
-      '<a class="side-cover" href="' + pdfUrl(r) + '" target="_blank" rel="noopener"><img src="' + coverUrl(r) + '" alt="First page of the ' + esc(r.name) + ' report" loading="lazy" width="560" height="725"><span>Open PDF ↗</span></a></aside></div></section>';
+      '<a class="side-cover" href="' + pdfUrl(r) + '" target="_blank" rel="noopener"><img src="' + coverUrl(r) + '" alt="First page of the ' + esc(r.name) + ' report" loading="lazy" width="560" height="725"><span>Open PDF</span></a></aside></div></section>';
 
     if (r.model === "oura") h += '<section class="section dark" id="model"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Interactive model</div><h2 class="h2">Oura IPO model</h2><p class="muted">Move the offer price and the structure, or stress the DCF, and watch valuation, the RSU cash bridge and the Series E gap update live.</p></div></div><div class="reveal" id="model-root" data-model="oura"></div></div></section>';
     else if (r.model) h += '<section class="section dark" id="model"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Interactive model</div><h2 class="h2">Cohort DCF model</h2><p class="muted">FY27E to FY34E unlevered free cash flows from the report, discounted live. Move WACC and terminal growth or click any cell in the grid.</p></div></div><div class="reveal" id="model-root"></div></div></section>';
 
     h += '<section class="section surface pdf-section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Full report</div><h2 class="h2">Report</h2></div><a class="link" href="' + pdfUrl(r) + '" download>Download PDF</a></div>' +
       '<div class="pdf-wrap"><iframe class="pdf-frame" src="' + pdfUrl(r) + '#view=FitH" title="' + esc(r.name) + ' report" loading="lazy"></iframe>' +
-      '<div class="pdf-fallback"><img src="' + coverUrl(r) + '" alt="" loading="lazy"><a class="btn btn-solid" href="' + pdfUrl(r) + '" target="_blank" rel="noopener">Open the full PDF <span class="arr">→</span></a></div></div></div></section>';
+      '<div class="pdf-fallback"><img src="' + coverUrl(r) + '" alt="" loading="lazy"><a class="btn btn-solid" href="' + pdfUrl(r) + '" target="_blank" rel="noopener">Open the full PDF</a></div></div></div></section>';
 
     h += '<nav class="note-nav" aria-label="More research"><div class="wrap note-nav-inner">' +
-      (newer ? '<a href="' + noteUrl(newer) + '"><span class="small">← Newer</span><b>' + esc(newer.name) + "</b></a>" : "<span></span>") +
-      (older ? '<a class="older" href="' + noteUrl(older) + '"><span class="small">Older →</span><b>' + esc(older.name) + "</b></a>" : "<span></span>") + "</div></nav>";
+      (newer ? '<a href="' + noteUrl(newer) + '"><span class="small">Newer</span><b>' + esc(newer.name) + "</b></a>" : "<span></span>") +
+      (older ? '<a class="older" href="' + noteUrl(older) + '"><span class="small">Older</span><b>' + esc(older.name) + "</b></a>" : "<span></span>") + "</div></nav>";
 
     root.innerHTML = h;
     var ch = $("#note-chart");
@@ -438,7 +438,7 @@
     '<div class="ctrl"><div class="ctrl-top"><label for="in-p">Offer price</label><output id="o-p">$42.00</output></div><input id="in-p" type="range" min="20" max="46" step="0.25" value="42"><div class="ctrl-scale"><span>$20</span><span>Marketed mid $42</span><span>$46</span></div></div>' +
     '<div class="ctrl"><div class="ctrl-top"><label>Secondary shares</label></div><div class="seg dark-seg" id="seg-sec"><button class="on" data-v="36.5">36.5m (as filed)</button><button data-v="21.5">21.5m (cut)</button></div></div>' +
     '<div class="ctrl"><div class="ctrl-top"><label>Over-allotment</label></div><div class="seg dark-seg" id="seg-shoe"><button class="on" data-v="0">Secondary</button><button data-v="1">Primary</button></div></div>' +
-    '<div class="eyebrow" style="margin-top:6px">Load a scenario</div><div class="scen" id="scen"><button data-s="A">A · As filed<span>$42.00, 73% secondary</span></button><button data-s="B">B · Reset price<span>$24.97, same structure</span></button><button data-s="C">C · Reset and cut<span>$24.97, 21.5m secondary</span></button><button data-s="D">Drumoak terms<span>$25.50, primary shoe</span></button></div>' +
+    '<div class="eyebrow" style="margin-top:6px">Load a scenario</div><div class="scen" id="scen"><button data-s="A">A. As filed<span>$42.00, 73% secondary</span></button><button data-s="B">B. Reset price<span>$24.97, same structure</span></button><button data-s="C">C. Reset and cut<span>$24.97, 21.5m secondary</span></button><button data-s="D">Drumoak terms<span>$25.50, primary shoe</span></button></div>' +
     '</div><div class="model-out"><div class="out-top">' +
     '<div class="out"><div class="out-label">Equity value, diluted</div><div class="out-val num" id="d-eq"></div><div class="out-sub" id="d-eq-sub"></div></div>' +
     '<div class="out"><div class="out-label">vs Series E ($11bn)</div><div class="out-val num" id="d-e"></div><div class="out-sub" id="d-e-sub"></div></div>' +
@@ -457,7 +457,7 @@
     '<div class="out"><div class="out-label">DCF value</div><div class="out-val num" id="ov-dcf"></div><div class="out-sub" id="ov-dcf-up"></div></div>' +
     '<div class="out"><div class="out-label">Blended fair value</div><div class="out-val num" id="ov-bl"></div><div class="out-sub" id="ov-bl-up"></div></div>' +
     '<div class="out"><div class="out-label">WACC needed for $42</div><div class="out-val num" id="ov-iw"></div><div class="out-sub" id="ov-iw-sub"></div></div></div>' +
-    '<div class="sens-head"><div class="eyebrow">Sensitivity · DCF value per share ($)</div><span>Click a cell to load it</span></div><table class="sens" id="osens" aria-label="WACC and terminal growth sensitivity"></table>' +
+    '<div class="sens-head"><div class="eyebrow">Sensitivity of DCF value per share ($)</div><span>Click a cell to load it</span></div><table class="sens" id="osens" aria-label="WACC and terminal growth sensitivity"></table>' +
     '<div class="legend"><span><i style="background:#e4e9f0"></i>Lower value</span><span><i style="background:#2f527a"></i>Higher value</span><span><i style="background:transparent;outline:2px solid #9cc0e6;outline-offset:-2px"></i>Inside the $40 to $44 range</span></div>' +
     '<div class="blend"><div class="eyebrow">Blended fair value build</div><div class="blend-bar"><div id="obl-dcf" style="background:#2f527a"></div><div id="obl-sotp" style="background:#4d7096;border-left:2px solid #0d1b2a"></div><div id="obl-ev" style="background:#6b7d92;border-left:2px solid #0d1b2a"></div></div>' +
     '<p class="small" style="margin-top:12px">Sum-of-the-parts ($33.81) and EV/EBITDA ($22.89) are held at report values. FCF is the report\'s FY27E to FY36E unlevered build, discounted from 30 September 2026.</p></div></div></div>';
@@ -490,7 +490,7 @@
     function updDeal() {
       var p = parseFloat(pI.value), d = deal(p, sec, pShoe), fv = (p / 28.53 - 1) * 100;
       q("#o-p").textContent = usd(p);
-      q("#d-eq").textContent = bn(d.eq); q("#d-eq-sub").textContent = d.evSales.toFixed(1) + "x LTM sales · " + d.evEbitda.toFixed(1) + "x FY27E EBITDA";
+      q("#d-eq").textContent = bn(d.eq); q("#d-eq-sub").textContent = d.evSales.toFixed(1) + "x LTM sales, " + d.evEbitda.toFixed(1) + "x FY27E EBITDA";
       q("#d-e").textContent = signed(d.vsE, 0); q("#d-e").className = "out-val num";
       q("#d-e-sub").textContent = d.vsE >= 0 ? "Series E holders marked up" : "Down round against the Series E";
       q("#d-fv").textContent = signed(fv, 0); q("#d-fv").className = "out-val num " + (fv > 5 ? "neg-d" : fv < -5 ? "pos-d" : "");
@@ -543,11 +543,11 @@
       q("#ov-bl-up").textContent = signed(uB) + " vs $42 midpoint"; q("#ov-bl-up").className = "out-sub " + (uB >= 0 ? "pos" : "neg");
       var beta = (iw - 5) / 5;
       q("#ov-iw-sub").textContent = "Implies a beta of " + beta.toFixed(2) + " at g " + g.toFixed(1) + "%";
-      q("#ob-pv").textContent = "$" + fmt(d.pv) + "m"; q("#ob-tv").textContent = "$" + fmt(d.pvtv) + "m · " + (d.tvShare * 100).toFixed(0) + "%"; q("#ob-ev").textContent = "$" + fmt(d.ev) + "m";
+      q("#ob-pv").textContent = "$" + fmt(d.pv) + "m"; q("#ob-tv").textContent = "$" + fmt(d.pvtv) + "m, " + (d.tvShare * 100).toFixed(0) + "%"; q("#ob-ev").textContent = "$" + fmt(d.ev) + "m";
       q("#ob-eq").textContent = "$" + fmt(d.eq) + "m"; q("#ob-ps").textContent = usd(d.ps);
       var c = [d.ps * O.weights.dcf, O.sotp * O.weights.sotp, O.evEbitda * O.weights.ev];
       [["#obl-dcf", "DCF 40%"], ["#obl-sotp", "SOTP 40%"], ["#obl-ev", "EV/EBITDA"]].forEach(function (x, i) {
-        var el = q(x[0]); el.style.flexBasis = (c[i] / b * 100) + "%"; el.textContent = x[1] + " · " + usd(c[i]);
+        var el = q(x[0]); el.style.flexBasis = (c[i] / b * 100) + "%"; el.textContent = x[1] + "  " + usd(c[i]);
       });
       $$("td", sens).forEach(function (td) {
         td.classList.toggle("sel", Math.abs(parseFloat(td.getAttribute("data-w")) - w) < 0.01 && Math.abs(parseFloat(td.getAttribute("data-g")) - g) < 0.01);
